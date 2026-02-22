@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>v-text 和 v-html</title>
+</head>
+<body>
+    <div id="app">
+        <!-- 三种显示文本的方式 -->
+        <p>插值表达式：{{ message }}</p>
+        <p v-text="message"></p>  <!-- 等同于插值表达式 -->
+        <p v-html="htmlContent"></p>  <!-- 可以渲染 HTML -->
+        
+        <hr>
+        
+        <p>{{ rawHtml }}</p>  <!-- 会显示原始标签 -->
+        <p v-html="rawHtml"></p>  <!-- 会渲染成红色文字 -->
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const { createApp } = Vue;
+        
+        createApp({
+            data() {
+                return {
+                    message: 'Hello Vue!',
+                    htmlContent: '<strong>加粗文本</strong>',
+                    rawHtml: '<span style="color: red;">红色文字</span>'
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

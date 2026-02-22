@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>第一节作业</title>
+</head>
+<body>
+    <div id="app">
+        <h2>{{ count }}</h2>
+        <p>{{message}}</p>
+        <button @click="incerase">增加</button>
+        <button @click="decerase">减少</button>
+        <button @click="reset">重置</button>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    count: 0,
+                    message:""
+                }
+            },
+            // methods 定义方法
+            methods: {
+                incerase() {
+                    this.count++;  // 修改数据，视图自动更新
+                    this.checkNum();
+                },
+                decerase() {
+                    this.count--;
+                    this.checkNum();
+                },
+                reset(){
+                    this.count=0;
+                    this.checkNum();
+                },
+                checkNum(){
+                    if(this.count>=10){
+                        this.message="\n计数很大了！";
+                    }
+                    else{
+                        this.message="";
+                    }
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

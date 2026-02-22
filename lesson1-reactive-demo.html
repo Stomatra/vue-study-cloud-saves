@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>响应式演示</title>
+</head>
+<body>
+    <div id="app">
+        <h2>{{ count }}</h2>
+        <button @click="increment">点击 +1</button>
+        <button @click="decrement">点击 -1</button>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    count: 0
+                }
+            },
+            // methods 定义方法
+            methods: {
+                increment() {
+                    this.count++;  // 修改数据，视图自动更新
+                },
+                decrement() {
+                    this.count--;
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

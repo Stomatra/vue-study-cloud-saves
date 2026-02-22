@@ -1,0 +1,9 @@
+<img :src=""avatarUrl/>
+<button :disabled="count<=0">减少</button>
+<div :class="{active:isActive}"></div>
+
+<ul>
+    <li v-for="item in items" :key="item.id">
+        {{item.name}}
+    </li>
+</ul>
